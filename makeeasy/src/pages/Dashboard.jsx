@@ -22,21 +22,7 @@ import {
 import api from '../utils/api';
 import { format } from 'date-fns';
 
-const CustomizedDot = (props) => {
-  const { cx, cy, payload } = props;
-  if (!payload) return null;
 
-  // If value is > 100 (indicates long-term goal completion milestone), show a glowing green milestone dot!
-  if (payload.value > 100) {
-    return (
-      <g key={payload.name}>
-        <circle cx={cx} cy={cy} r={10} fill="#22c55e" fillOpacity={0.2} />
-        <circle cx={cx} cy={cy} r={5} fill="#22c55e" stroke="#ffffff" strokeWidth={1.5} />
-      </g>
-    );
-  }
-  return null;
-};
 
 const Dashboard = () => {
   const [stats, setStats] = useState({
@@ -166,8 +152,6 @@ const Dashboard = () => {
                   strokeWidth={2}
                   fillOpacity={1} 
                   fill="url(#colorValue)" 
-                  dot={<CustomizedDot />}
-                  activeDot={{ r: 6, fill: '#22c55e', stroke: '#ffffff', strokeWidth: 1.5 }}
                 />
               </AreaChart>
             </ResponsiveContainer>

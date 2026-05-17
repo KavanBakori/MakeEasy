@@ -5,7 +5,9 @@ const cors = require('cors');
 
 const app = express();
 
-app.use(cors({ origin: 'http://localhost:5173', credentials: true }));
+// Get client URL from env or use default localhost
+const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+app.use(cors({ origin: clientUrl, credentials: true }));
 app.use(express.json({ limit: '10mb' }));
 
 // Routes
